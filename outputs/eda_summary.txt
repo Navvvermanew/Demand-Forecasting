@@ -1,0 +1,47 @@
+Panel: 39,368 rows, 1036 series, 38 months (2014-06-01 .. 2017-07-01)
+
+[Decomposition] seasonal strength Fs=0.523; seasonal peak-to-trough=6,003,255 (30.7% of mean); peak month=12, trough month=2
+[ACF] level: lag12=0.090 (+/-0.318 approx band); first diff: lag12=0.275, lag1=-0.378
+
+[Calendar normalization] corr(total, days observed): raw=0.115, normalized=-0.043
+  mean |MoM change|: raw=10.65%, normalized=9.20%
+  Feb vs adjacent-month mean ratio: raw=0.880, normalized=0.948
+  max abs normalization shift = 7.1% of raw month
+
+[Correlation: Aggregate monthly totals (n=38), pearson]
+             sales_30d  onpromotion  holidays  oil_mean
+sales_30d        1.000        0.702     0.413    -0.461
+onpromotion      0.702        1.000     0.158    -0.400
+holidays         0.413        0.158     1.000    -0.150
+oil_mean        -0.461       -0.400    -0.150     1.000
+
+[Correlation: Pooled series-months (log1p sales), spearman]
+             log_sales  onpromotion  holidays  oil_mean
+log_sales        1.000        0.801     0.010    -0.025
+onpromotion      0.801        1.000     0.017    -0.120
+holidays         0.010        0.017     1.000    -0.037
+oil_mean        -0.025       -0.120    -0.037     1.000
+
+[Correlation: Within-series (demeaned sales & promo), pearson]
+             log_sales  onpromotion  holidays  oil_mean
+log_sales        1.000        0.166     0.120    -0.206
+onpromotion      0.166        1.000     0.062    -0.155
+holidays         0.120        0.062     1.000    -0.147
+oil_mean        -0.206       -0.155    -0.147     1.000
+
+[ADF] H0: unit root (non-stationary). Constant-only regression, AIC lag selection, maxlag=4 (n=38).
+Total sales (level)                    ADF=  -3.364  p=0.0122  lags=0  n=37  crit5%=-2.944  -> stationary (5%)
+Total sales (1st diff)                 ADF=  -9.065  p=0.0000  lags=0  n=36  crit5%=-2.946  -> stationary (5%)
+Total sales (seasonal diff, 12)        ADF=  -3.244  p=0.0176  lags=0  n=25  crit5%=-2.986  -> stationary (5%)
+Total sales (1st diff of 12-diff)      ADF=  -2.617  p=0.0895  lags=3  n=21  crit5%=-3.013  -> NON-stationary (5%)
+Oil mean (level)                       ADF=  -3.501  p=0.0080  lags=1  n=36  crit5%=-2.946  -> stationary (5%)
+Oil mean (1st diff)                    ADF=  -3.760  p=0.0033  lags=0  n=36  crit5%=-2.946  -> stationary (5%)
+Promotions total (level)               ADF=  -1.131  p=0.7025  lags=0  n=37  crit5%=-2.944  -> NON-stationary (5%)
+Promotions total (1st diff)            ADF=  -5.054  p=0.0000  lags=3  n=33  crit5%=-2.954  -> stationary (5%)
+
+[ADF across 1036 series; 1036 testable (non-constant)]
+  stationary at 5% - level                     :  596 / 1036 (57.5%)
+  stationary at 5% - first difference          : 1021 / 1036 (98.6%)
+  stationary at 5% - seasonal difference (12)  :  459 / 1036 (44.3%)
+  share stationary in levels by family (lowest 5): LAWN AND GARDEN 0%, DAIRY 21%, PREPARED FOODS 23%, EGGS 28%, BEAUTY 34%
+  share stationary in levels by family (highest 5): GROCERY II 85%, PRODUCE 92%, LIQUOR,WINE,BEER 96%, HOME APPLIANCES 100%, FROZEN FOODS 100%

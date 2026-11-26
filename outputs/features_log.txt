@@ -1,0 +1,76 @@
+
+=== VERIFICATION ===
+[ok] train: 16,576 rows = 1036 x 16 months (2015-06 .. 2016-09), NaN=0, inf=0
+[ok] val  :  5,180 rows = 1036 x  5 months (2016-10 .. 2017-02), NaN=0, inf=0
+[ok] test :  5,180 rows = 1036 x  5 months (2017-03 .. 2017-07), NaN=0, inf=0
+[ok] splits are disjoint and strictly chronological; burn-in months 0-11 dropped
+[ok] lag_k == sales_30d at month t-k for k in [1, 2, 3, 6, 12]
+[ok] target is not among features and no feature equals the target
+[ok] perturb sales at month_idx >= 12 -> rows <= month_idx 12: time features unchanged
+[ok] perturb sales at month_idx >= 20 -> rows <= month_idx 20: time features unchanged
+[ok] perturb sales at month_idx >= 28 -> rows <= month_idx 28: time features unchanged; all target encodings unchanged
+[ok] perturb sales at month_idx >= 33 -> rows <= month_idx 33: time features unchanged; all target encodings unchanged
+[ok] perturb sales at month_idx >= 37 -> rows <= month_idx 37: time features unchanged; all target encodings unchanged
+[ok] train target encodings are out-of-fold (4 folds): changing a fold's targets leaves that fold's encodings unchanged
+ZERO NaNs, ZERO leakage detected.
+saved: D:\Study Material\Placement\retail-sales-forcasting\outputs\train_features.parquet  shape=(16576, 32)
+saved: D:\Study Material\Placement\retail-sales-forcasting\outputs\val_features.parquet  shape=(5180, 32)
+saved: D:\Study Material\Placement\retail-sales-forcasting\outputs\test_features.parquet  shape=(5180, 32)
+
+26 features: ['onpromotion', 'oil_mean', 'holidays', 'lag_1', 'lag_2', 'lag_3', 'lag_6', 'lag_12', 'rolling_mean_3', 'rolling_std_3', 'rolling_mean_6', 'rolling_std_6', 'mom_diff_1', 'yoy_ratio', 'month_sin', 'month_cos', 'oil_lag_1', 'promo_lag_1', 'te_store_mean', 'te_store_std', 'te_family_mean', 'te_family_std', 'te_cluster_mean', 'te_cluster_std', 'te_store_family_mean', 'te_store_family_std']
+                           mean        std          min         max
+onpromotion             151.101    361.078        0.000  20,762.000
+oil_mean                 43.475      6.916       30.343      59.672
+holidays                  1.319      1.895        0.000       9.000
+lag_1                19,342.490 42,816.020        0.000 454,500.000
+lag_2                19,052.278 42,351.224        0.000 454,500.000
+lag_3                18,735.921 41,822.495        0.000 454,500.000
+lag_6                18,055.938 40,281.184        0.000 392,794.000
+lag_12               16,623.625 37,142.878        0.000 392,794.000
+rolling_mean_3       19,043.563 41,996.650        0.656 353,596.135
+rolling_std_3         1,738.600  6,282.559        0.000 180,334.508
+rolling_mean_6       18,608.414 40,821.931        3.946 340,478.286
+rolling_std_6         2,450.426  7,898.275        1.244 168,908.546
+mom_diff_1              290.212  8,318.901 -139,328.688 312,241.702
+yoy_ratio                49.241  1,450.038        0.000 116,477.414
+month_sin                -0.148      0.691       -1.000       1.000
+month_cos                -0.148      0.691       -1.000       1.000
+oil_lag_1                44.361      7.899       30.343      59.672
+promo_lag_1             139.935    348.195        0.000  20,762.000
+te_store_mean        19,568.347 12,034.467    5,181.115  56,631.664
+te_store_std         36,128.810 20,685.363    9,873.527 100,130.567
+te_family_mean       19,568.347 35,609.904       22.371 134,260.916
+te_family_std        12,412.110 21,233.932       24.070  76,188.787
+te_cluster_mean      19,568.347 11,194.876    9,488.794  56,631.664
+te_cluster_std       37,246.185 19,022.831   19,334.834 100,130.567
+te_store_family_mean 19,568.347 42,938.817       24.502 320,275.439
+te_store_family_std   2,168.814  4,720.048       42.321  49,717.174
+sales_30d            19,568.347 43,263.492        0.000 454,500.000
+
+Spearman corr with target (train):
+te_store_family_mean    0.991
+rolling_mean_6          0.991
+lag_1                   0.987
+rolling_mean_3          0.987
+lag_2                   0.979
+lag_3                   0.973
+lag_6                   0.960
+lag_12                  0.945
+te_family_mean          0.933
+te_family_std           0.919
+te_store_family_std     0.915
+rolling_std_6           0.911
+rolling_std_3           0.888
+onpromotion             0.842
+promo_lag_1             0.826
+te_store_mean           0.231
+te_store_std            0.219
+te_cluster_mean         0.210
+te_cluster_std          0.200
+yoy_ratio               0.068
+mom_diff_1             -0.040
+month_cos               0.009
+oil_mean               -0.005
+month_sin               0.003
+oil_lag_1              -0.001
+holidays                0.000

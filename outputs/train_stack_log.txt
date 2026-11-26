@@ -1,0 +1,73 @@
+train (16576, 32), val (5180, 32), test (5180, 32); 26 features
+  train: zero-sales rows = 27  (excluded from MAPE)
+  val: zero-sales rows = 4  (excluded from MAPE)
+  test: zero-sales rows = 0  (excluded from MAPE)
+
+=== BASE MODELS (fit on Train, selected on Val MAPE) ===
+  DecisionTree best val MAPE: log1p=  19.01%  raw=   19.74%  -> keep log1p {'max_depth': 12, 'min_samples_leaf': 50}  (val WMAPE 11.86%)  [10s]
+  KNN          best val MAPE: log1p=  29.18%  raw=   32.87%  -> keep log1p {'n_neighbors': 10}  (val WMAPE 18.22%)  [2s]
+  Lasso        best val MAPE: log1p=  18.14%  raw=  289.84%  -> keep log1p {'alpha_rel': 0.01}  (val WMAPE 8.18%)  [3s]
+  XGBoost      best val MAPE: log1p=  17.74%  raw=  646.69%  -> keep log1p {'max_depth': 5, 'min_child_weight': 1, 'n_estimators': 1005}  (val WMAPE 8.66%)  [22s]
+  ElasticNet   best val MAPE: log1p=  18.19%  raw=  353.29%  -> keep log1p {'alpha_rel': 0.01, 'l1_ratio': 0.9}  (val WMAPE 8.16%)  [12s]
+
+=== NEURAL META-LEARNER (trained on Val base predictions) ===
+  meta-fit rows 4,145 (829 series), meta-holdout rows 1,035 (207 series)
+  meta seed 0: best epoch  244, holdout SmoothL1(log) 0.1026
+  meta seed 1: best epoch  192, holdout SmoothL1(log) 0.1027
+  meta seed 2: best epoch  238, holdout SmoothL1(log) 0.1028
+  meta seed 3: best epoch  231, holdout SmoothL1(log) 0.1022
+  meta seed 4: best epoch  266, holdout SmoothL1(log) 0.1010
+
+=== METRICS: test ===
+              model  MAPE  WMAPE      MAE      RMSE  n_rows  n_zero_excluded
+Neural Meta-Learner 15.01   8.05 1,716.35  5,432.94    5180                0
+     Simple Average 15.80   8.44 1,800.28  5,865.59    5180                0
+            XGBoost 15.89   8.63 1,840.54  5,895.27    5180                0
+         ElasticNet 16.20   6.86 1,462.44  4,267.62    5180                0
+              Lasso 16.32   6.90 1,471.67  4,341.31    5180                0
+       DecisionTree 16.48   9.63 2,054.07  7,022.27    5180                0
+                KNN 24.01  17.51 3,731.94 11,681.51    5180                0
+
+=== METRICS: val_meta_holdout ===
+              model  MAPE  WMAPE      MAE      RMSE  n_rows  n_zero_excluded
+Neural Meta-Learner 14.36   5.56 1,443.88  4,630.02    1035                3
+              Lasso 17.66   7.11 1,845.79  5,670.01    1035                3
+         ElasticNet 17.73   7.09 1,842.61  5,483.90    1035                3
+     Simple Average 17.89   7.85 2,039.04  6,871.21    1035                3
+            XGBoost 19.03   8.26 2,145.79  6,912.02    1035                3
+       DecisionTree 19.88  12.49 3,242.79 10,981.24    1035                3
+                KNN 28.27  15.81 4,107.14 11,413.00    1035                3
+
+=== mean meta-learner ensemble weights by month ===
+split   month  DecisionTree   KNN  Lasso  XGBoost  ElasticNet
+  val 2016-10         0.072 0.020  0.043    0.321       0.543
+  val 2016-11         0.102 0.034  0.054    0.368       0.442
+  val 2016-12         0.079 0.050  0.010    0.702       0.159
+  val 2017-01         0.084 0.018  0.020    0.354       0.524
+  val 2017-02         0.111 0.057  0.038    0.355       0.439
+ test 2017-03         0.115 0.042  0.044    0.417       0.381
+ test 2017-04         0.095 0.027  0.039    0.468       0.371
+ test 2017-05         0.079 0.020  0.033    0.501       0.367
+ test 2017-06         0.071 0.017  0.030    0.510       0.371
+ test 2017-07         0.065 0.016  0.030    0.508       0.381
+
+=== Test error by promotion regime ===
+                        MAPE               WMAPE           
+regime              Baseline High-promo Baseline High-promo
+model                                                      
+DecisionTree           17.26      15.16     9.52       9.80
+KNN                    24.45      23.25    16.62      18.81
+Lasso                  17.07      15.03     6.91       6.89
+XGBoost                16.46      14.90     8.36       9.03
+ElasticNet             16.98      14.86     6.86       6.87
+Simple Average         16.48      14.64     8.18       8.83
+Neural Meta-Learner    15.61      13.98     7.80       8.43
+
+saved: D:\Study Material\Placement\retail-sales-forcasting\outputs\metrics_summary.csv
+saved: D:\Study Material\Placement\retail-sales-forcasting\outputs\test_predictions.parquet
+saved: D:\Study Material\Placement\retail-sales-forcasting\outputs\models\01_model_mape_comparison.png
+saved: D:\Study Material\Placement\retail-sales-forcasting\outputs\models\02_actual_vs_predicted_aggregate.png
+saved: D:\Study Material\Placement\retail-sales-forcasting\outputs\models\03_regime_error_analysis.png
+saved: D:\Study Material\Placement\retail-sales-forcasting\outputs\models\meta_weights_by_month.csv
+saved: D:\Study Material\Placement\retail-sales-forcasting\outputs\models\tuning_results.csv
+done in 97s
